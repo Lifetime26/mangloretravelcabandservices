@@ -410,19 +410,15 @@ function About() {
     <section id="about" className="scroll-mt-20 bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4">
         <SectionTitle center kicker="About Travels" title="15 Years Of Experience In Taxi Services" sub="Trusted Travels In Mangalore" />
-        <div className="mx-auto mt-8 max-w-4xl space-y-5 text-base leading-8 text-muted-foreground">
-          <p>
-            At {BRAND}, we bring 15 years of taxi service experience to every journey. Based in Mangalore, we help families, pilgrims, holidaymakers and business travellers enjoy comfortable travel at reasonable fares. From a quick city ride to a planned getaway, our aim is to make your journey smooth from pickup to drop-off.
-          </p>
-          <p>
-            Our services include local taxi bookings, airport transfers, chauffeur-driven car rentals and outstation trips. Whether you are heading to a business meeting, visiting temples along the coast or exploring Karnataka with your family, our experienced local drivers help you travel with confidence. Choose from our range of vehicles to suit your group size, comfort preferences and budget.
-          </p>
-          <p>
-            We believe dependable travel starts with attentive service. Clean, air-conditioned vehicles, courteous drivers, timely pickups and clear quotes are at the heart of what we do. Our team takes time to understand your itinerary and helps you plan a ride that fits your needs, with convenient booking by phone or WhatsApp.
-          </p>
-          <p>
-            We are available 24/7 for your travel enquiries and bookings. For outstation journeys and longer tours, booking ahead gives us time to help arrange your preferred vehicle and travel plan. Get in touch with your dates and destination, and let us help make your next journey from Mangalore a comfortable one.
-          </p>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-base leading-8 text-muted-foreground">
+          From everyday city rides to coastal getaways, our experienced local drivers help families,
+          pilgrims and business travellers explore Mangalore comfortably. Count on clean vehicles,
+          clear quotes and service available around the clock.
+        </p>
+        <div className="mt-6 text-center">
+          <Link to="/about" className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-gold-foreground transition hover:brightness-105">
+            Learn More About Us <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
         <h3 className="mt-12 text-center font-display text-2xl font-bold text-primary sm:text-3xl">Why Choose Us?</h3>
         <div data-reveal="pop" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
