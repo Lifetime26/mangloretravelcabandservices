@@ -21,11 +21,11 @@ export const nav: NavItem[] = [
 
 const coverage = ["Mangalore", "Udupi", "Coorg", "Bangalore", "Hubli", "Manipal", "Mysore"];
 
-function NavAnchor({ item, className, onClick, ariaCurrent }: { item: NavItem; className?: string; onClick?: () => void; ariaCurrent?: "page" | undefined }) {
+function NavAnchor({ item, className, onClick }: { item: NavItem; className?: string; onClick?: () => void }) {
   return item.to ? (
-    <Link to={item.to} className={className} onClick={onClick} aria-current={ariaCurrent}>{item.l}</Link>
+    <Link to={item.to} className={className} onClick={onClick}>{item.l}</Link>
   ) : (
-    <a href={item.href} className={className} onClick={onClick} aria-current={ariaCurrent}>{item.l}</a>
+    <a href={item.href} className={className} onClick={onClick}>{item.l}</a>
   );
 }
 
@@ -255,46 +255,14 @@ function Header() {
   const [open, setOpen] = useState(false);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const isHome = path === "/";
-  const [scrolled, setScrolled] = useState(false);
-  const [homeSection, setHomeSection] = useState("home");
-  const quickNav = useRef<HTMLElement>(null);
-  const isActive = (item: NavItem) => {
-    if (isHome) {
-      const section = { "/packages": "packages", "/fleet": "cabs", "/about": "about", "/#contact": "contact" }[item.href];
-      return section ? homeSection === section : item.href === "/" && homeSection === "home";
-    }
-    return item.to ? (item.to === "/" ? path === "/" : path.startsWith(item.to)) : false;
-  };
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-      if (window.location.pathname !== "/") return;
-      let current = "home";
-      for (const id of ["cabs", "packages", "about", "contact"]) {
-        const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= 150) current = id;
-      }
-      setHomeSection(current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [path]);
-  useEffect(() => {
-    const selected = quickNav.current?.querySelector<HTMLElement>('[aria-current="page"]');
-    const container = quickNav.current;
-    if (selected && container) {
-      container.scrollTo({ left: selected.offsetLeft - container.offsetLeft - 16, behavior: "smooth" });
-    }
-  }, [homeSection, path, scrolled]);
-  const solid = !isHome || scrolled || open;
+  const isActive = (item: NavItem) => item.to ? (item.to === "/" ? isHome : path.startsWith(item.to)) : false;
   return (
-    <header className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-50 text-primary-foreground transition-all duration-500 ${solid ? "border-b border-white/10 bg-navy-deep/95 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl" : "bg-gradient-to-b from-navy-deep/75 via-navy-deep/30 to-transparent"}`}>
+    <header className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-50 border-b border-white/10 bg-navy-deep/95 text-primary-foreground shadow-[0_18px_50px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 lg:px-6">
         <Logo />
         <nav className="hidden items-center gap-5 text-[13px] font-medium xl:flex">
           {nav.map((item) => (
-            <NavAnchor key={item.l} item={item} className={`nav-link rounded-full px-3 py-2 transition-colors hover:bg-white/10 hover:text-gold ${isActive(item) ? (solid ? "bg-gold text-gold-foreground hover:text-gold-foreground" : "bg-white/15 text-gold") : "text-primary-foreground/80"}`} />
+            <NavAnchor key={item.l} item={item} className={`nav-link rounded-full px-3 py-2 transition-colors hover:bg-white/10 hover:text-gold ${isActive(item) ? "bg-gold text-gold-foreground hover:text-gold-foreground" : "text-primary-foreground/80"}`} />
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-3">
@@ -306,11 +274,6 @@ function Header() {
           <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} className="rounded-full border border-white/20 p-2 xl:hidden" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>
-      <nav ref={quickNav} aria-label="Quick navigation" className={`flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] xl:hidden ${solid && !open ? "" : "hidden"}`}>
-        {nav.map((item) => (
-          <NavAnchor key={item.l} item={item} ariaCurrent={isActive(item) ? "page" : undefined} className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-colors ${isActive(item) ? "bg-gold text-gold-foreground" : "bg-white/10 text-primary-foreground/85 hover:bg-white/20"}`} />
-        ))}
-      </nav>
       {open && (
         <nav className="animate-in fade-in slide-in-from-top-2 duration-300 max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-white/10 bg-navy-deep/95 px-4 py-4 backdrop-blur-xl xl:hidden">
           {nav.map((item) => (
