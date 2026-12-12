@@ -42,6 +42,7 @@ function BlogIndex() {
                 <span className="absolute inset-0 bg-gradient-to-t from-navy-deep/60 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-90" />
               </div>
               <div className="flex flex-1 flex-col p-5">
+                {p.photoCredit && <p className="mb-3 text-[11px] text-muted-foreground">Photo © {p.photoCredit.author} · {p.photoCredit.license}</p>}
                 <p className="text-xs font-bold uppercase tracking-wider text-gold">{p.tag}</p>
                 <h2 className="mt-2 font-display text-lg font-bold text-primary">{p.title}</h2>
                 <p className="mt-2 flex-1 text-sm text-muted-foreground">{p.excerpt}</p>

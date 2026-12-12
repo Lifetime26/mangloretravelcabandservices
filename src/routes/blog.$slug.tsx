@@ -43,6 +43,7 @@ function BlogPostPage() {
         </div>
 
         <div className="mx-auto max-w-3xl px-4 pt-10">
+          {post.photoCredit && <p className="mb-5 text-xs text-muted-foreground">Photo by <a href={post.photoCredit.source} target="_blank" rel="noopener noreferrer" className="underline">{post.photoCredit.author}</a> · <a href={post.photoCredit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{post.photoCredit.license}</a> · Cropped for display</p>}
           <Link to="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-gold"><ArrowLeft className="h-4 w-4" />All posts</Link>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{post.excerpt}</p>
           <nav aria-label="In this guide" className="mt-8 rounded-2xl border border-border bg-secondary p-5">

@@ -1,10 +1,10 @@
-import bCity from "@/assets/Kudroli Gokarnanatheshwara Temple.jpg";
+import bCity from "@/assets/mangaluru-city.jpg";
 import bKadri from "@/assets/kadri.jpg";
 import bCoorg from "@/assets/abbey falls.jpg";
-import bAirport from "@/assets/crysta.jpg";
+import bAirport from "@/assets/blog-real-airport.jpg";
 import bChik from "@/assets/chikamagaluru-tour.jpg";
 import bGoaBeach from "@/assets/calangute-and-baga-beaches.jpg";
-import bBengaluru from "@/assets/crysta.jpg";
+import bBengaluru from "@/assets/blog-real-bengaluru.jpg";
 import bGokarna from "@/assets/murudeshwara.jpg";
 import bKudremukh from "@/assets/kudremukha-peak.jpg";
 import bHoranadu from "@/assets/sringeri-tour.jpg";
@@ -21,6 +21,7 @@ export type BlogPost = {
   excerpt: string;
   img: string;
   imgAlt: string;
+  photoCredit?: { author: string; source: string; license: string; licenseUrl: string };
   date: string;
   tag: string;
   sources?: { label: string; url: string }[];
@@ -51,7 +52,8 @@ export const posts: BlogPost[] = [
     title: "Bengaluru from Mangalore: A City Break Guide",
     excerpt: "Gardens, palaces, temples and a hilltop sunrise: what to see in Bangalore on a trip from Mangalore.",
     img: bBengaluru,
-    imgAlt: "An Innova Crysta for an outstation road trip",
+    photoCredit: {"author": "Prateek Karandikar", "source": "https://commons.wikimedia.org/wiki/File:UB_City,_Bangalore.JPG", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"},
+    imgAlt: "UB City skyline in Bengaluru",
     date: "2026-11-19",
     tag: "City Guides",
     sections: [
@@ -120,7 +122,7 @@ export const posts: BlogPost[] = [
     title: "Mangalore Sightseeing: Temples, Beaches and Heritage",
     excerpt: "Temples, beaches, churches and food: the places every first time visitor to Mangaluru should not miss.",
     img: bCity,
-    imgAlt: "Kudroli Gokarnanatheshwara Temple in Mangalore",
+    imgAlt: "City streets in Mangalore",
     date: "2026-11-10",
     tag: "City Guides",
     sections: [
@@ -154,7 +156,8 @@ export const posts: BlogPost[] = [
     title: "Mangalore Airport Taxi Guide: Pickup, Drop and Fares",
     excerpt: "How far the airport is, how long it takes and what to expect when you book a cab to or from IXE.",
     img: bAirport,
-    imgAlt: "Toyota Innova Crysta from our cab fleet",
+    photoCredit: {"author": "Premnath Kudva", "source": "https://commons.wikimedia.org/wiki/File:Mangalore_Airport_New_Terminal.jpg", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"},
+    imgAlt: "Mangaluru International Airport terminal",
     date: "2026-10-28",
     tag: "Travel Tips",
     sections: [
