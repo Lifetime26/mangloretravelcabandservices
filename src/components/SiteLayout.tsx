@@ -10,13 +10,13 @@ export const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 type NavItem = { l: string; href: string; to?: "/about" | "/" | "/destinations" | "/packages" | "/fleet" | "/tariffs" | "/blog" };
 export const nav: NavItem[] = [
   { l: "Home", href: "/", to: "/" },
-  { l: "Tour Packages", href: "/packages", to: "/packages" },
+  { l: "About Us", href: "/about", to: "/about" },
   { l: "Our Cabs", href: "/fleet", to: "/fleet" },
   { l: "Tariffs", href: "/tariffs", to: "/tariffs" },
+  { l: "Tour Packages", href: "/packages", to: "/packages" },
   { l: "Places to Visit", href: "/destinations", to: "/destinations" },
-  { l: "Contact", href: "/#contact" },
-  { l: "About Us", href: "/about", to: "/about" },
   { l: "Blog", href: "/blog", to: "/blog" },
+  { l: "Contact", href: "/#contact" },
 ];
 
 const coverage = ["Mangalore", "Udupi", "Coorg", "Bangalore", "Hubli", "Manipal", "Mysore"];
@@ -258,11 +258,11 @@ function Header() {
   const isActive = (item: NavItem) => item.to ? (item.to === "/" ? isHome : path.startsWith(item.to)) : false;
   return (
     <header className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-50 border-b border-white/10 bg-navy-deep/95 text-primary-foreground shadow-[0_18px_50px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 lg:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Logo />
-        <nav className="hidden items-center gap-5 text-[13px] font-medium xl:flex">
+        <nav className="hidden items-center gap-6 text-sm font-medium xl:flex">
           {nav.map((item) => (
-            <NavAnchor key={item.l} item={item} className={`nav-link rounded-full px-3 py-2 transition-colors hover:bg-white/10 hover:text-gold ${isActive(item) ? "bg-gold text-gold-foreground hover:text-gold-foreground" : "text-primary-foreground/80"}`} />
+            <NavAnchor key={item.l} item={item} className={`nav-link transition hover:text-gold ${isActive(item) ? "is-active text-gold" : "text-primary-foreground/90"}`} />
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-3">
@@ -271,13 +271,13 @@ function Header() {
             <span className="hidden md:inline">+91 {CALL_NUMBER.slice(0, 5)} {CALL_NUMBER.slice(5)}</span>
           </a>
           <a href={wa(`Hi ${BRAND}, I'd like to book a cab.`)} {...ext} className="btn-shine hidden rounded-full bg-gold px-5 py-2 text-sm font-bold text-gold-foreground shadow-[0_10px_30px_-14px_rgba(198,151,45,0.95)] transition hover:-translate-y-0.5 hover:brightness-105 sm:inline-flex">Book a Cab</a>
-          <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} className="rounded-full border border-white/20 p-2 xl:hidden" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+          <button aria-label="Menu" aria-expanded={open} className="xl:hidden" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>
       {open && (
-        <nav className="animate-in fade-in slide-in-from-top-2 duration-300 max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-white/10 bg-navy-deep/95 px-4 py-4 backdrop-blur-xl xl:hidden">
+        <nav className="animate-in fade-in slide-in-from-top-2 duration-300 border-t border-white/10 bg-navy-deep/95 px-4 pb-4 backdrop-blur-xl xl:hidden">
           {nav.map((item) => (
-            <NavAnchor key={item.l} item={item} onClick={() => setOpen(false)} className={`block rounded-xl px-4 py-3 font-medium hover:bg-white/10 hover:text-gold ${isActive(item) ? "bg-white/10 text-gold" : ""}`} />
+            <NavAnchor key={item.l} item={item} onClick={() => setOpen(false)} className="block py-2.5 font-medium hover:text-gold" />
           ))}
           <a href={wa(`Hi ${BRAND}, I'd like to book a cab.`)} {...ext} className="mt-2 inline-flex rounded-full bg-gold px-5 py-2 text-sm font-bold text-gold-foreground sm:hidden">Book a Cab</a>
         </nav>
