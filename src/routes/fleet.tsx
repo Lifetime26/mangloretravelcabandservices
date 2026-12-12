@@ -20,7 +20,7 @@ function FleetPage() {
     <SiteLayout>
       <section className="bg-navy-deep py-14 text-primary-foreground sm:py-20">
         <div className="mx-auto max-w-7xl px-4">
-          <SectionTitle light center kicker="Our Cabs" title="The Right Vehicle for Every Trip" sub="Clean, air-conditioned vehicles driven by experienced local drivers. From a 4 seater sedan to a 50 seater bus, pick what suits your group." />
+          <SectionTitle as="h1" light center kicker="Our Cabs" title="The Right Vehicle for Every Trip" sub="Clean, air-conditioned vehicles driven by experienced local drivers. From a 4 seater sedan to a 50 seater bus, pick what suits your group." />
         </div>
       </section>
       <section className="bg-background py-12 sm:py-16">

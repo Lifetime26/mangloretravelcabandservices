@@ -65,7 +65,7 @@ function TariffsPage() {
     <SiteLayout>
       <section className="bg-navy-deep py-14 text-primary-foreground sm:py-20">
         <div className="mx-auto max-w-7xl px-4">
-          <SectionTitle
+          <SectionTitle as="h1"
             light
             center
             kicker="Taxi Tariffs"

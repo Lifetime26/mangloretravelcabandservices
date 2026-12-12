@@ -19,7 +19,7 @@ function DestinationsPage() {
     <SiteLayout>
       <section className="bg-navy-deep py-14 text-primary-foreground sm:py-20">
         <div className="mx-auto max-w-7xl px-4">
-          <SectionTitle light center kicker="Explore Mangalore" title="Places to Visit" sub="From quiet beaches to ancient temples and misty hills, here are the places our guests love most. Tap a place to read more." />
+          <SectionTitle as="h1" light center kicker="Explore Mangalore" title="Places to Visit" sub="From quiet beaches to ancient temples and misty hills, here are the places our guests love most. Tap a place to read more." />
         </div>
       </section>
       <section className="bg-background py-12 sm:py-16">

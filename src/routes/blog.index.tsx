@@ -23,7 +23,7 @@ function BlogIndex() {
     <SiteLayout>
       <section className="bg-navy-deep py-14 text-primary-foreground sm:py-20">
         <div className="mx-auto max-w-7xl px-4">
-          <SectionTitle light center kicker="Blog" title="Travel Guides and Tips" sub="Find your next coastal escape, temple visit or hill-country break. Practical guides to help you plan from Mangalore." />
+          <SectionTitle as="h1" light center kicker="Blog" title="Travel Guides and Tips" sub="Find your next coastal escape, temple visit or hill-country break. Practical guides to help you plan from Mangalore." />
         </div>
       </section>
       <section className="bg-background py-12 sm:py-16">

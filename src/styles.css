@@ -68,8 +68,8 @@
   --color-navy-soft: var(--navy-soft);
   --shadow-float: var(--shadow-float);
   --color-whatsapp: var(--whatsapp);
-  --font-display: "Sora", sans-serif;
-  --font-sans: "Manrope", sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -82,24 +82,24 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
+  --background: oklch(0.986 0.007 80);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.233 0.053 255.4);
+  --primary: oklch(0.22 0.039 250);
   --primary-foreground: oklch(0.99 0 0);
-  --gold: oklch(0.817 0.151 81.5);
+  --gold: oklch(0.80 0.15 79);
   --gold-foreground: oklch(0.214 0.048 258);
-  --navy-deep: oklch(0.214 0.048 258);
-  --navy-soft: oklch(0.285 0.066 257.1);
+  --navy-deep: oklch(0.17 0.035 250);
+  --navy-soft: oklch(0.25 0.047 246);
   --whatsapp: oklch(0.62 0.17 150);
   --shadow-float: 0 20px 45px -15px color-mix(in oklab, var(--navy-deep) 45%, transparent);
-  --secondary: oklch(0.975 0.005 258.3);
+  --secondary: oklch(0.958 0.018 80);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.43 0.024 249);
   --accent: oklch(0.968 0.007 247.896);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
@@ -372,3 +372,34 @@
   .float-soft { animation: soft-float 6s ease-in-out infinite; }
   .ring-pulse { animation: ring-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 }
+
+/* Shared editorial finish across listing, detail and booking pages. */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--gold); color: var(--navy-deep); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+}
+main > section.bg-background, main > article.bg-background { background: var(--background); }
+main > section.bg-secondary { background: var(--secondary); }
+main > section.bg-navy-deep { background-image: radial-gradient(circle at 85% 15%, oklch(0.36 0.07 235 / 40%), transparent 40%), linear-gradient(145deg, var(--navy-deep), var(--navy-soft)); }
+main > section.bg-background, main > section.bg-secondary { position: relative; }
+main > section.bg-background > div, main > section.bg-secondary > div { position: relative; }
+main :is(.card-elevate, [data-spotlight].bg-card) { box-shadow: 0 14px 45px -35px oklch(0.17 0.035 250 / 55%); }
+main :is(.card-elevate, [data-spotlight].bg-card) img { transition: transform 700ms cubic-bezier(.2,.8,.2,1); }
+main :is(.card-elevate, [data-spotlight].bg-card):hover img { transform: scale(1.045); }
+main :is(a, button) { -webkit-tap-highlight-color: transparent; }
+main a.bg-gold, main button.bg-gold, header a.bg-gold { transition: transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease; }
+main a.bg-gold:hover, main button.bg-gold:hover, header a.bg-gold:hover { transform: translateY(-3px); box-shadow: 0 18px 35px -20px oklch(0.50 0.10 70 / 65%); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  [data-reveal]:not(.is-in) > * { opacity: 1; }
+}
+
+main :is(a.card-elevate, article.card-elevate) { border-radius: 1.4rem; overflow: hidden; }
+main :is(a.card-elevate, article.card-elevate) > a:focus-visible { outline-offset: -4px; }
+main input, main textarea, main select { transition: border-color 180ms ease, box-shadow 180ms ease; }
+main input:focus, main textarea:focus, main select:focus { box-shadow: 0 0 0 3px oklch(0.80 0.15 79 / 24%); }

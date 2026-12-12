@@ -160,12 +160,12 @@ export function GoldLink({ href, children, className = "" }: { href: string; chi
   );
 }
 
-export function SectionTitle({ kicker, title, sub, center, light }: { kicker: string; title: string; sub?: string; center?: boolean; light?: boolean }) {
+export function SectionTitle({ kicker, title, sub, center, light, as = "h2" }: { kicker: string; title: string; sub?: string; center?: boolean; light?: boolean; as?: "h1" | "h2" }) {
   return (
-    <div data-reveal="title" className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">{kicker}</p>
-      <h2 className={`mt-2 font-display text-2xl font-bold sm:text-4xl ${light ? "text-primary-foreground" : "text-primary"}`}>{title}</h2>
-      {sub && <p className={`mt-3 text-sm sm:text-base ${light ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{sub}</p>}
+    <div data-reveal="title" className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
+      <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">{kicker}</p>
+      {as === "h1" ? <h1 className={`mt-3 font-display text-4xl leading-[1.04] sm:text-6xl ${light ? "text-primary-foreground" : "text-primary"}`}>{title}</h1> : <h2 className={`mt-3 font-display text-4xl leading-[1.04] sm:text-6xl ${light ? "text-primary-foreground" : "text-primary"}`}>{title}</h2>}
+      {sub && <p className={`mt-5 text-base leading-7 sm:text-lg ${light ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{sub}</p>}
     </div>
   );
 }
@@ -266,11 +266,11 @@ function Header() {
   const solid = !isHome || scrolled || open;
   return (
     <header className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-50 text-primary-foreground transition-all duration-500 ${solid ? "border-b border-white/10 bg-navy-deep/90 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl" : "bg-gradient-to-b from-navy-deep/70 to-transparent"}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 lg:px-6">
         <Logo />
-        <nav className="hidden items-center gap-6 text-sm font-medium xl:flex">
+        <nav className="hidden items-center gap-5 text-[13px] font-medium xl:flex">
           {nav.map((item) => (
-            <NavAnchor key={item.l} item={item} className={`nav-link transition hover:text-gold ${isActive(item) ? "is-active text-gold" : "text-primary-foreground/90"}`} />
+            <NavAnchor key={item.l} item={item} className={`nav-link transition hover:text-gold ${isActive(item) ? "is-active text-gold" : "text-primary-foreground/80"}`} />
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-3">
@@ -279,13 +279,13 @@ function Header() {
             <span className="hidden md:inline">+91 {CALL_NUMBER.slice(0, 5)} {CALL_NUMBER.slice(5)}</span>
           </a>
           <a href={wa(`Hi ${BRAND}, I'd like to book a cab.`)} {...ext} className="btn-shine hidden rounded-full bg-gold px-5 py-2 text-sm font-bold text-gold-foreground shadow-[0_10px_30px_-14px_rgba(198,151,45,0.95)] transition hover:-translate-y-0.5 hover:brightness-105 sm:inline-flex">Book a Cab</a>
-          <button aria-label="Menu" className="xl:hidden" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+          <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} className="rounded-full border border-white/20 p-2 xl:hidden" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>
       {open && (
-        <nav className="animate-in fade-in slide-in-from-top-2 duration-300 border-t border-white/10 bg-navy-deep/95 px-4 pb-4 backdrop-blur-xl xl:hidden">
+        <nav className="animate-in fade-in slide-in-from-top-2 duration-300 max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-white/10 bg-navy-deep/95 px-4 py-4 backdrop-blur-xl xl:hidden">
           {nav.map((item) => (
-            <NavAnchor key={item.l} item={item} onClick={() => setOpen(false)} className="block py-2.5 font-medium hover:text-gold" />
+            <NavAnchor key={item.l} item={item} onClick={() => setOpen(false)} className={`block rounded-xl px-4 py-3 font-medium hover:bg-white/10 hover:text-gold ${isActive(item) ? "bg-white/10 text-gold" : ""}`} />
           ))}
           <a href={wa(`Hi ${BRAND}, I'd like to book a cab.`)} {...ext} className="mt-2 inline-flex rounded-full bg-gold px-5 py-2 text-sm font-bold text-gold-foreground sm:hidden">Book a Cab</a>
         </nav>
@@ -311,9 +311,18 @@ function FloatingContacts() {
 
 function Footer() {
   return (
-    <footer className="relative bg-navy-deep pb-4 text-primary-foreground md:pb-28">
+    <footer className="relative overflow-hidden bg-navy-deep pb-4 text-primary-foreground">
       <div className="hairline absolute inset-x-0 top-0" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1fr_1fr]">
+      <div className="border-b border-white/10 bg-white/[0.035]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">Your next journey starts here</p>
+            <h2 className="mt-2 font-display text-3xl leading-tight sm:text-5xl">See more of the coast, your way.</h2>
+          </div>
+          <GoldLink href={wa(`Hi ${BRAND}, I'd like to plan a trip.`)} className="self-start px-6 py-3 text-sm sm:self-auto">Plan Your Trip</GoldLink>
+        </div>
+      </div>
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr_1fr]">
         <div>
           <Logo small />
           <p className="mt-3 font-display text-sm font-semibold italic text-gold">Your Journey, Our Responsibility</p>
