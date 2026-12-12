@@ -243,7 +243,7 @@ function Hero() {
             <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-gold animate-in fade-in slide-in-from-left-4 duration-700 sm:text-xs sm:tracking-[0.25em]">
               <span className="hidden h-px w-10 bg-gold sm:block" /> Mangalore Travel Cabs And Taxi Services
             </p>
-            <h1 className="mt-4 font-display text-[2rem] font-extrabold leading-[1.05] tracking-tight sm:mt-5 sm:text-6xl animate-in fade-in slide-in-from-bottom-6 duration-1000 sm:text-6xl xl:text-7xl">
+            <h1 className="mt-4 font-display text-[2rem] font-bold leading-[1.18] tracking-normal sm:mt-5 sm:text-6xl animate-in fade-in slide-in-from-bottom-6 duration-1000 xl:text-7xl">
               Your Ride Across <span className="bg-gradient-to-r from-gold via-amber-200 to-gold bg-clip-text text-transparent">Coastal Karnataka</span>
             </h1>
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-primary-foreground/85 sm:mt-5 sm:text-lg animate-in fade-in slide-in-from-bottom-4 duration-1000 sm:text-lg">

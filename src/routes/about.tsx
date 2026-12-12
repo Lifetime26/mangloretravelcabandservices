@@ -27,7 +27,7 @@ function AboutPage() {
               <span aria-current="page">About Us</span>
             </nav>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">About Travels</p>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">15 Years Of Experience In Taxi Services</h1>
+            <h1 className="mt-4 font-display text-4xl font-bold leading-[1.18] sm:text-5xl">15 Years Of Experience In Taxi Services</h1>
             <p className="mt-5 text-xl text-gold">Trusted Travels In Mangalore</p>
             <p className="mt-5 max-w-xl text-base leading-8 text-primary-foreground/80">Local knowledge, thoughtful service and comfortable journeys across Coastal Karnataka. Get to know the people behind your next ride.</p>
           </div>

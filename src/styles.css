@@ -68,7 +68,7 @@
   --color-navy-soft: var(--navy-soft);
   --shadow-float: var(--shadow-float);
   --color-whatsapp: var(--whatsapp);
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-display: "Nunito Sans", Arial, sans-serif;
   --font-sans: "DM Sans", Arial, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);

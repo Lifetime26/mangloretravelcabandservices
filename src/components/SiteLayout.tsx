@@ -164,7 +164,7 @@ export function SectionTitle({ kicker, title, sub, center, light, as = "h2" }: {
   return (
     <div data-reveal="title" className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">{kicker}</p>
-      {as === "h1" ? <h1 className={`mt-3 font-display text-4xl leading-[1.04] sm:text-6xl ${light ? "text-primary-foreground" : "text-primary"}`}>{title}</h1> : <h2 className={`mt-3 font-display text-4xl leading-[1.04] sm:text-6xl ${light ? "text-primary-foreground" : "text-primary"}`}>{title}</h2>}
+      {as === "h1" ? <h1 className={`mt-3 font-display text-4xl font-bold leading-[1.16] tracking-normal sm:text-5xl lg:text-[3.5rem] ${light ? "text-primary-foreground" : "text-primary"}`}>{title}</h1> : <h2 className={`mt-3 font-display text-4xl font-bold leading-[1.16] tracking-normal sm:text-5xl lg:text-[3.5rem] ${light ? "text-primary-foreground" : "text-primary"}`}>{title}</h2>}
       {sub && <p className={`mt-5 text-base leading-7 sm:text-lg ${light ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{sub}</p>}
     </div>
   );
