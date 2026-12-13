@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Clock, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { BRAND, CALL_NUMBER, WHATSAPP_NUMBER, callLink, whatsappLink as wa } from "@/lib/booking";
 import logoImg from "@/assets/logo-mtc-mark.png";
+import whatsappMark from "@/assets/whatsapp-mark.svg";
 import { catLabel, type Destination, type TourPackage } from "@/lib/places";
 
 export const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -290,10 +291,10 @@ function FloatingContacts() {
   const msg = `Hi ${BRAND}, I'd like to book a cab.`;
   return (
     <div className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex flex-col gap-2 md:bottom-6 md:right-6">
-      <a href={wa(msg)} {...ext} aria-label={`Chat with us on WhatsApp ${WHATSAPP_NUMBER}`} className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-whatsapp text-primary-foreground shadow-float transition hover:-translate-y-0.5 hover:brightness-105">
-        <MessageCircle className="h-5 w-5" />
+      <a href={wa(msg)} {...ext} aria-label={`Chat with us on WhatsApp ${WHATSAPP_NUMBER}`} className="contact-pulse contact-pulse-whatsapp inline-flex h-12 w-12 items-center justify-center rounded-full bg-whatsapp text-primary-foreground shadow-float transition hover:-translate-y-0.5 hover:brightness-105">
+        <img src={whatsappMark} alt="" aria-hidden="true" className="h-6 w-6" />
       </a>
-      <a href={callLink} aria-label={`Call us on ${CALL_NUMBER}`} className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold text-gold-foreground shadow-float transition hover:-translate-y-0.5 hover:brightness-105">
+      <a href={callLink} aria-label={`Call us on ${CALL_NUMBER}`} className="contact-pulse contact-pulse-phone inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold text-gold-foreground shadow-float transition hover:-translate-y-0.5 hover:brightness-105">
         <Phone className="h-5 w-5" />
       </a>
     </div>
