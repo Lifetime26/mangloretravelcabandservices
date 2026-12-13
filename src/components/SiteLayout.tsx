@@ -289,13 +289,12 @@ function Header() {
 function FloatingContacts() {
   const msg = `Hi ${BRAND}, I'd like to book a cab.`;
   return (
-    <div className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex items-center gap-2 md:inset-x-auto md:bottom-6 md:right-6 md:flex-col md:items-end md:gap-3">
-      <a href={wa(msg)} {...ext} aria-label={`Chat with us on WhatsApp ${WHATSAPP_NUMBER}`} className="relative inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-whatsapp px-3 py-2 text-xs font-bold md:flex-none md:px-5 md:py-3 md:text-sm text-primary-foreground shadow-float transition hover:-translate-y-0.5 hover:brightness-105 sm:px-5 sm:py-3">
-        <span aria-hidden className="ring-pulse absolute inset-0 -z-10 rounded-full bg-whatsapp/60" />
-        <MessageCircle className="h-5 w-5" /><span className="inline">WhatsApp</span>
+    <div className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex flex-col gap-2 md:bottom-6 md:right-6">
+      <a href={wa(msg)} {...ext} aria-label={`Chat with us on WhatsApp ${WHATSAPP_NUMBER}`} className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-whatsapp text-primary-foreground shadow-float transition hover:-translate-y-0.5 hover:brightness-105">
+        <MessageCircle className="h-5 w-5" />
       </a>
-      <a href={callLink} aria-label={`Call us on ${CALL_NUMBER}`} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-gold px-3 py-2 text-xs font-bold md:flex-none md:px-5 md:py-3 md:text-sm text-gold-foreground shadow-float transition hover:-translate-y-0.5 hover:brightness-105 sm:px-5 sm:py-3">
-        <Phone className="h-5 w-5" /><span className="inline">Call Now</span>
+      <a href={callLink} aria-label={`Call us on ${CALL_NUMBER}`} className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold text-gold-foreground shadow-float transition hover:-translate-y-0.5 hover:brightness-105">
+        <Phone className="h-5 w-5" />
       </a>
     </div>
   );
