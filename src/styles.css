@@ -427,3 +427,6 @@ main input:focus, main textarea:focus, main select:focus { box-shadow: 0 0 0 3px
   .contact-pulse::after { animation: contact-attention 3.8s ease-out infinite; }
   .contact-pulse-phone::after { animation-delay: 1.9s; }
 }
+
+/* Keep the hosted editor badge out of the customer-facing layout. */
+#lovable-badge { display: none !important; }
