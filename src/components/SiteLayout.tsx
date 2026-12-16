@@ -67,20 +67,39 @@ export function FitImg({ src, alt }: { src: string; alt: string }) {
 
 export function PhotoSlide({ imgs, alt, eager = false, className = "" }: { imgs: string[]; alt: string; eager?: boolean; className?: string }) {
   const [i, setI] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
+  const [visible, setVisible] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (imgs.length < 2) return;
-    const t = setInterval(() => setI((x) => (x + 1) % imgs.length), 3500);
+    const element = container.current;
+    if (!element || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (imgs.length < 2 || !visible) return;
+    const t = setInterval(() => {
+      setPrevious(i);
+      setI((i + 1) % imgs.length);
+    }, 3500);
     return () => clearInterval(t);
-  }, [imgs.length]);
+  }, [imgs.length, visible, i]);
+  useEffect(() => {
+    if (previous === null) return;
+    const t = setTimeout(() => setPrevious(null), 750);
+    return () => clearTimeout(t);
+  }, [previous]);
+  const src = imgs[i] ?? imgs[0];
+  const previousSrc = previous === null ? undefined : imgs[previous];
   return (
-    <>
-      {imgs.map((src, k) => (
-        <div key={src} className={`absolute inset-0 overflow-hidden transition-opacity duration-1000 ${k === i ? "opacity-100" : "opacity-0"} ${className}`}>
-          <img src={src} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-70 blur-2xl" />
-          <img src={src} alt={k === 0 ? alt : ""} loading={eager || k === 0 ? undefined : "lazy"} className="absolute inset-0 h-full w-full object-cover object-center" />
-        </div>
-      ))}
-    </>
+    <div ref={container} className={`absolute inset-0 overflow-hidden ${className}`}>
+      {previousSrc && <img src={previousSrc} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-center" />}
+      <img key={src} src={src} alt={alt} loading={eager ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover object-center animate-in fade-in duration-700" />
+    </div>
   );
 }
 

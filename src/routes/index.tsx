@@ -42,6 +42,10 @@ import { vehicles } from "@/lib/fleet";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [
+      { rel: "preload", as: "image", href: sAirportHeroMobile, media: "(max-width: 639px)" },
+      { rel: "preload", as: "image", href: sAirportHero, media: "(min-width: 640px)" },
+    ],
     meta: [
       { title: "Mangalore Travel Cabs And Taxi Services | 24/7 Taxi in Mangaluru" },
       { name: "description", content: "Reliable taxi and cab services in Mangalore for local rides, IXE airport transfers, outstation trips and custom tour packages. Call 8073565608." },
@@ -163,7 +167,7 @@ function Hero() {
               aria-hidden
               width={1920}
               height={1040}
-              loading={i === 0 ? "eager" : "lazy"}
+              loading="lazy"
               className={`h-full w-full object-cover object-center ${sl.pos ?? ""} ${i === active ? "animate-[hero-drift_9s_ease-out_forwards]" : ""}`}
             />
           </picture>
@@ -180,13 +184,14 @@ function Hero() {
       <div className="sm:hidden">
         <div className="relative mt-[76px] aspect-[4/3] max-h-[42svh] overflow-hidden bg-navy-deep">
           {outgoing && (
-            <img key={outgoing.place} src={outgoing.img} alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center" />
+            <img key={outgoing.place} src={outgoing.imgMobile ?? outgoing.img} alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center" />
           )}
           <img
             key={s.place}
-            src={s.img}
+            src={s.imgMobile ?? s.img}
             alt=""
             aria-hidden
+            loading="lazy"
             className="relative z-10 block h-full w-full object-cover object-center animate-in fade-in duration-700"
           />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-20 h-12 bg-gradient-to-b from-navy-deep/70 to-transparent" />
